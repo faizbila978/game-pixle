@@ -1,0 +1,19 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; display: grid; place-items: center; background: #14112b; color: #fff4d6; font-family: 'Pixelify Sans', monospace; }
+#frame { position: relative; width: min(100vw, 177.78dvh); aspect-ratio: 16 / 9; container-type: inline-size; background: #14112b; }
+#game, #ui { position: absolute; inset: 0; }
+#game canvas { width: 100%; height: 100%; image-rendering: pixelated; }
+#ui { pointer-events: none; }
+#pad, #rotate { display: none; }
+@media (pointer: coarse) {
+  body { min-height: 100dvh; overflow: hidden; }
+  #frame:has(.hud) #pad { display: block; }
+  #pad div { position: absolute; display: grid; place-items: center; width: 10cqw; height: 10cqw; border-radius: 50%; background: #3a2d5caa; border: 2px solid #ffd45c; font-size: 2.2cqw; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #pad .up { left: 11cqw; bottom: 21cqw; } #pad .down { left: 11cqw; bottom: 1cqw; }
+  #pad .left { left: 1cqw; bottom: 11cqw; } #pad .right { left: 21cqw; bottom: 11cqw; }
+  #pad .fire { right: 3cqw; bottom: 8cqw; width: 14cqw; height: 14cqw; background: #6b2737cc; }
+  #pad .use { right: 19cqw; bottom: 2cqw; } #pad .bag { right: 3cqw; bottom: 24cqw; }
+  #pad .esc { right: 2cqw; top: 2cqw; }
+  .hud span:nth-of-type(2) { display: none; }
+}
+@media (pointer: coarse) and (orientation: portrait) { #frame { display: none; } #rotate { display: block; padding: 2rem; text-align: center; } }
